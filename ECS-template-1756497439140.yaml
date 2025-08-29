@@ -1,0 +1,2822 @@
+---
+Metadata:
+  AWSToolsMetrics:
+    IaC_Generator: "arn:aws:cloudformation:us-east-1:317842710905:generatedTemplate/d161f81a-66d2-43a4-ad6f-c80caad2d14b"
+Resources:
+  ElasticLoadBalancingV2TargetGroupTargetgroupsemsqaapitargetgroup852576ee0368b7b1:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ElasticLoadBalancingV2::TargetGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      IpAddressType: "ipv4"
+      HealthCheckIntervalSeconds: 30
+      Matcher:
+        HttpCode: "200"
+      HealthCheckPath: "/api/test/add/1/2"
+      Port: 8080
+      Targets:
+      - AvailabilityZone: "us-east-1a"
+        Port: 8080
+        Id: "10.147.140.62"
+      HealthCheckEnabled: true
+      ProtocolVersion: "HTTP1"
+      UnhealthyThresholdCount: 3
+      HealthCheckTimeoutSeconds: 5
+      Name: "sems-qa-api-target-group"
+      VpcId:
+        Ref: "EC2VPCGj"
+      HealthyThresholdCount: 5
+      HealthCheckProtocol: "HTTP"
+      TargetGroupAttributes:
+      - Value: "lb_cookie"
+        Key: "stickiness.type"
+      - Value: "86400"
+        Key: "stickiness.app_cookie.duration_seconds"
+      - Value: "1"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.count"
+      - Value: "use_load_balancer_configuration"
+        Key: "load_balancing.cross_zone.enabled"
+      - Value: "86400"
+        Key: "stickiness.lb_cookie.duration_seconds"
+      - Value: "off"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.percentage"
+      - Value: "false"
+        Key: "stickiness.enabled"
+      - Value: "off"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage"
+      - Value: "0"
+        Key: "slow_start.duration_seconds"
+      - Value: "300"
+        Key: "deregistration_delay.timeout_seconds"
+      - Value: "1"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count"
+      - Value: "off"
+        Key: "load_balancing.algorithm.anomaly_mitigation"
+      - Value: ""
+        Key: "stickiness.app_cookie.cookie_name"
+      - Value: "round_robin"
+        Key: "load_balancing.algorithm.type"
+      TargetType: "ip"
+      HealthCheckPort: "traffic-port"
+      Protocol: "HTTP"
+      Tags: []
+  CloudWatchAlarmApplicationInsightsDevFargateResourceGroupECSContainerInsightsNetworkTxBytesSEMSDEVFARGATE:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::CloudWatch::Alarm"
+    DeletionPolicy: "Retain"
+    Properties:
+      ThresholdMetricId: "m5"
+      AlarmActions: []
+      ComparisonOperator: "LessThanLowerOrGreaterThanUpperThreshold"
+      ActionsEnabled: true
+      Metrics:
+      - Label: "NetworkTxBytes"
+        Expression: "ANOMALY_DETECTION_BAND(m5_anomalyDetection, 50.00)"
+        Id: "m5"
+      - Label: "input"
+        MetricStat:
+          Period: 300
+          Metric:
+            MetricName: "NetworkTxBytes"
+            Dimensions:
+            - Value:
+                Ref: "ECSClusterSEMSDEVFARGATE"
+              Name: "ClusterName"
+            Namespace: "ECS/ContainerInsights"
+          Stat: "Average"
+          Unit: "Bytes/Second"
+        Id: "m5_anomalyDetection"
+        ReturnData: true
+      AlarmDescription: "This is an anomaly detection alarm created and managed by\
+        \ the CloudWatch Application Insights. To make changes please go to your application's\
+        \ configuration in Application Insights"
+      AlarmName: "ApplicationInsights/Dev-Fargate-Resource-Group/ECS/ContainerInsights/NetworkTxBytes/SEMS-DEV-FARGATE/"
+      EvaluationPeriods: 3
+      InsufficientDataActions: []
+      DatapointsToAlarm: 3
+      OKActions: []
+      Tags:
+      - Value: "TRUE"
+        Key: "ApplicationInsightsManaged"
+  ElasticLoadBalancingV2TargetGroupTargetgroupsemsdevfrontendtargetgroupc6d0fba755bab77f:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ElasticLoadBalancingV2::TargetGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      IpAddressType: "ipv4"
+      HealthCheckIntervalSeconds: 30
+      Matcher:
+        HttpCode: "200,302"
+      HealthCheckPath: "/"
+      Port: 8080
+      Targets:
+      - AvailabilityZone: "us-east-1a"
+        Port: 8080
+        Id: "10.147.140.53"
+      HealthCheckEnabled: true
+      ProtocolVersion: "HTTP1"
+      UnhealthyThresholdCount: 2
+      HealthCheckTimeoutSeconds: 5
+      Name: "sems-dev-frontend-target-group"
+      VpcId:
+        Ref: "EC2VPCGj"
+      HealthyThresholdCount: 5
+      HealthCheckProtocol: "HTTP"
+      TargetGroupAttributes:
+      - Value: "86400"
+        Key: "stickiness.app_cookie.duration_seconds"
+      - Value: "1"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.count"
+      - Value: "use_load_balancer_configuration"
+        Key: "load_balancing.cross_zone.enabled"
+      - Value: "app_cookie"
+        Key: "stickiness.type"
+      - Value: "86400"
+        Key: "stickiness.lb_cookie.duration_seconds"
+      - Value: "off"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.percentage"
+      - Value: "false"
+        Key: "stickiness.enabled"
+      - Value: "off"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage"
+      - Value: "0"
+        Key: "slow_start.duration_seconds"
+      - Value: "300"
+        Key: "deregistration_delay.timeout_seconds"
+      - Value: "1"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count"
+      - Value: "off"
+        Key: "load_balancing.algorithm.anomaly_mitigation"
+      - Value: "round_robin"
+        Key: "load_balancing.algorithm.type"
+      - Value: "connect.sid"
+        Key: "stickiness.app_cookie.cookie_name"
+      TargetType: "ip"
+      HealthCheckPort: "traffic-port"
+      Protocol: "HTTP"
+      Tags: []
+  ECSTaskDefinitionTaskdefinitionsemsdocumentsdevtd71:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      Volumes: []
+      InferenceAccelerators: []
+      Memory: "4096"
+      PlacementConstraints: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/sems-documents:development-cb678c85"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/DEV"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "dev"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "sems-documents"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 8080
+          Protocol: "tcp"
+          HostPort: 8080
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment:
+        - Value: "dev/Documents"
+          Name: "sems_secretmanager_documents"
+        - Value: "dev"
+          Name: "SEMS2_ENVIRONMENT"
+        - Value: "dev/DB/Aurora-Serverless"
+          Name: "sems_secretmanager_database"
+        - Value: ""
+          Name: "CATALINA_OPTS"
+        - Value: "cb678c85"
+          Name: "SEMS2_DOCUMENTS_VERSION"
+        - Value: "us-east-1"
+          Name: "sems_secretmanager_regionname"
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Cpu: "2048"
+      RequiresCompatibilities:
+      - "FARGATE"
+      Family: "sems-documents-dev-td"
+      NetworkMode: "awsvpc"
+      Tags: []
+  ECSTaskDefinitionTaskdefinitionsemssitesearchtaskdefinition257:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      Volumes: []
+      InferenceAccelerators: []
+      Memory: "16384"
+      PlacementConstraints: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/sems-site-search:semantic-release-84c7b81a"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/QA"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "qa"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "sems-site-search"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 8080
+          Protocol: "tcp"
+          HostPort: 8080
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment:
+        - Value: "-Xms8192m -Xmx8192m -XX:+UseParallelGC"
+          Name: "JAVA_OPTS"
+        - Value: "qa/DB/Aurora-Serverless1"
+          Name: "sems_secretmanager_secretname"
+        - Value: "84c7b81a"
+          Name: "SEMS2_SITESEARCH_VERSION"
+        - Value: "postgres/password@hostname:5432/placeholder"
+          Name: "sems_postgres_connectionstring"
+        - Value: "32"
+          Name: "maxPoolSize"
+        - Value: "us-east-1"
+          Name: "sems_secretmanager_regionname"
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Cpu: "4096"
+      RequiresCompatibilities:
+      - "FARGATE"
+      Family: "sems-sitesearch-task-definition"
+      NetworkMode: "awsvpc"
+      Tags: []
+  ECSTaskDefinitionTaskdefinitionsemsdevopensearchdashboardtd7:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      InferenceAccelerators: []
+      Memory: "3072"
+      PlacementConstraints: []
+      Cpu: "1024"
+      RequiresCompatibilities:
+      - "FARGATE"
+      NetworkMode: "awsvpc"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      RuntimePlatform:
+        OperatingSystemFamily: "LINUX"
+        CpuArchitecture: "X86_64"
+      Volumes: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/opensearch-dashboard:sems-11673-6e2393b2"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/sems-dev-opensearch-dashboard-td"
+            awslogs-create-group: "true"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "ecs"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "opensearch"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 80
+          AppProtocol: "http"
+          Protocol: "tcp"
+          HostPort: 80
+          Name: "opensearch-80-tcp"
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment: []
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Family: "sems-dev-opensearch-dashboard-td"
+      Tags: []
+  ECSTaskDefinitionTaskdefinitionsemssitesearchtaskdefinition252:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      Volumes: []
+      InferenceAccelerators: []
+      Memory: "16384"
+      PlacementConstraints: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/sems-site-search:development-c64b4772"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/DEV"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "dev"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "sems-site-search"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 8080
+          Protocol: "tcp"
+          HostPort: 8080
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment:
+        - Value: "-Xms8192m -Xmx8192m -XX:+UseParallelGC"
+          Name: "JAVA_OPTS"
+        - Value: "postgres/password@hostname:5432/placeholder"
+          Name: "sems_postgres_connectionstring"
+        - Value: "dev/DB/Aurora-Serverless"
+          Name: "sems_secretmanager_secretname"
+        - Value: "c64b4772"
+          Name: "SEMS2_SITESEARCH_VERSION"
+        - Value: "32"
+          Name: "maxPoolSize"
+        - Value: "us-east-1"
+          Name: "sems_secretmanager_regionname"
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Cpu: "4096"
+      RequiresCompatibilities:
+      - "FARGATE"
+      Family: "sems-sitesearch-task-definition"
+      NetworkMode: "awsvpc"
+      Tags: []
+  ElasticLoadBalancingV2TargetGroupTargetgroupsemsdevsitesearchtargetgroup3abc5927d6267a7f:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ElasticLoadBalancingV2::TargetGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      IpAddressType: "ipv4"
+      HealthCheckIntervalSeconds: 30
+      Matcher:
+        HttpCode: "200"
+      HealthCheckPath: "/site-search/ready"
+      Port: 8080
+      Targets:
+      - AvailabilityZone: "us-east-1b"
+        Port: 8080
+        Id: "10.147.140.80"
+      HealthCheckEnabled: true
+      ProtocolVersion: "HTTP1"
+      UnhealthyThresholdCount: 2
+      HealthCheckTimeoutSeconds: 5
+      Name: "sems-dev-sitesearch-target-group"
+      VpcId:
+        Ref: "EC2VPCGj"
+      HealthyThresholdCount: 5
+      HealthCheckProtocol: "HTTP"
+      TargetGroupAttributes:
+      - Value: "lb_cookie"
+        Key: "stickiness.type"
+      - Value: "86400"
+        Key: "stickiness.app_cookie.duration_seconds"
+      - Value: "1"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.count"
+      - Value: "use_load_balancer_configuration"
+        Key: "load_balancing.cross_zone.enabled"
+      - Value: "86400"
+        Key: "stickiness.lb_cookie.duration_seconds"
+      - Value: "off"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.percentage"
+      - Value: "false"
+        Key: "stickiness.enabled"
+      - Value: "off"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage"
+      - Value: "0"
+        Key: "slow_start.duration_seconds"
+      - Value: "300"
+        Key: "deregistration_delay.timeout_seconds"
+      - Value: "1"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count"
+      - Value: "off"
+        Key: "load_balancing.algorithm.anomaly_mitigation"
+      - Value: ""
+        Key: "stickiness.app_cookie.cookie_name"
+      - Value: "round_robin"
+        Key: "load_balancing.algorithm.type"
+      TargetType: "ip"
+      HealthCheckPort: "traffic-port"
+      Protocol: "HTTP"
+      Tags: []
+  ECSClusterCapacityProviderAssociationsSEMSDEVFARGATE:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::ClusterCapacityProviderAssociations"
+    DeletionPolicy: "Retain"
+    Properties:
+      CapacityProviders:
+      - "FARGATE"
+      - "FARGATE_SPOT"
+      Cluster: "SEMS-DEV-FARGATE"
+      DefaultCapacityProviderStrategy: []
+  EC2VPCGj:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VPC"
+    DeletionPolicy: "Retain"
+    Properties:
+      CidrBlock: "10.147.140.0/24"
+      EnableDnsSupport: true
+      InstanceTenancy: "default"
+      EnableDnsHostnames: true
+      Tags:
+      - Value: "Task7"
+        Key: "Owner"
+      - Value: "sems-dev-us-east-1-vpc"
+        Key: "Name"
+      - Value: "Terraform"
+        Key: "Deployment"
+      - Value: "025"
+        Key: "CustomVPCId"
+      - Value: "EPA.ISAH.SEMS"
+        Key: "cloudid"
+      - Value: "dev"
+        Key: "Environment"
+      - Value: "https://gitlab.epa.gov/task7/infrastructure/terraform/aws/account-mgmt/sems-dev"
+        Key: "GitlabProject"
+  ECSTaskDefinitionTaskdefinitionsemsfrontendtaskdefinition4109:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      Volumes: []
+      InferenceAccelerators: []
+      Memory: "4096"
+      PlacementConstraints: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets:
+        - ValueFrom: "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/auth/AuthService-COwX1v:wam_staging_client_id::"
+          Name: "CLIENT_ID_WAM"
+        - ValueFrom: "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/auth/AuthService-COwX1v:wam_staging_client_secret::"
+          Name: "CLIENT_SECRET_WAM"
+        - ValueFrom: "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/GUI/Node-HE5oxn:CLIENT_ID::"
+          Name: "CLIENT_ID_COGNITO"
+        - ValueFrom: "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/GUI/Node-HE5oxn:CLIENT_SECRET::"
+          Name: "CLIENT_SECRET_COGNITO"
+        - ValueFrom: "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/GUI/Node-HE5oxn:JWT_SECRET::"
+          Name: "JWT_SECRET"
+        - ValueFrom: "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/GUI/Node-HE5oxn:ESRI_API_TOKEN::"
+          Name: "ESRI_API_TOKEN"
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/sems-frontend:user-search-update-6674a0a5"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/DEV"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "dev"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "sems-frontend"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 8080
+          Protocol: "tcp"
+          HostPort: 8080
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment:
+        - Value: "name"
+          Name: "ATTR_NAME"
+        - Value: "https://wamssostg.epa.gov:443"
+          Name: "WAM_URL"
+        - Value: "preferred_username"
+          Name: "ATTR_ID"
+        - Value: "8080"
+          Name: "PORT"
+        - Value: "https://semsdev-fg1.epa.gov/api"
+          Name: "API_URL"
+        - Value: "https://wamssostg.epa.gov:443/oauth2"
+          Name: "TOKEN_ISSUER"
+        - Value: "N"
+          Name: "DEBUG_AUTH"
+        - Value: "https://semsdev-fg1.epa.gov/auth/openid/return"
+          Name: "CALLBACK_URL"
+        - Value: "wam"
+          Name: "AUTH_METHOD"
+        - Value: "https://wamssostg.epa.gov:443/oauth2/rest/token"
+          Name: "TOKEN_URL"
+        - Value: "https://wamssostg.epa.gov/oam/server/logout"
+          Name: "END_SESSION_URL"
+        - Value: "custom:membersof"
+          Name: "ATTR_GROUPS"
+        - Value: "dev"
+          Name: "SEMS2_ENVIRONMENT"
+        - Value: "https://semsdev-fg1.epa.gov/api/auth/impersonate"
+          Name: "USER_URL"
+        - Value: "active"
+          Name: "ATTR_ACTIVE"
+        - Value: "https://semsdev-fg1.epa.gov/site-search"
+          Name: "SITE_SEARCH_URL"
+        - Value: "https://internal-sems-dev-fargate-lb-1482081312.us-east-1.elb.amazonaws.com/api"
+          Name: "sems_api_url"
+        - Value: "6674a0a5"
+          Name: "SEMS2_GUI_VERSION"
+        - Value: "https://semsdev.auth.us-east-1.amazoncognito.com/oauth2/authorize"
+          Name: "AUTH_URL_COGNITO"
+        - Value: "region"
+          Name: "ATTR_REGION"
+        - Value: "type"
+          Name: "ATTR_TYPE"
+        - Value: "email"
+          Name: "ATTR_EMAIL"
+        - Value: "https://wamssostg.epa.gov:443/oauth2/rest/authorize"
+          Name: "AUTH_URL"
+        - Value: "disabled"
+          Name: "ATTR_DISABLED"
+        - Value: "restricted"
+          Name: "ATTR_RESTRICTED"
+        - Value: "https://semsdev.auth.us-east-1.amazoncognito.com/oauth2/token"
+          Name: "TOKEN_URL_COGNITO"
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Cpu: "2048"
+      RequiresCompatibilities:
+      - "FARGATE"
+      Family: "sems-frontend-task-definition"
+      NetworkMode: "awsvpc"
+      Tags: []
+  IAMRoleCustomerECSTaskExecution:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::IAM::Role"
+    DeletionPolicy: "Retain"
+    Properties:
+      Path: "/"
+      ManagedPolicyArns:
+      - "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+      - "arn:aws:iam::aws:policy/AmazonAPIGatewayInvokeFullAccess"
+      - "arn:aws:iam::aws:policy/AmazonOpenSearchServiceFullAccess"
+      - "arn:aws:iam::aws:policy/AmazonSageMakerFullAccess"
+      - "arn:aws:iam::aws:policy/AmazonRDSDataFullAccess"
+      MaxSessionDuration: 3600
+      RoleName: "Customer-ECS-TaskExecution"
+      Description: "Allows ECS tasks to call AWS services on your behalf."
+      Policies:
+      - PolicyDocument:
+          Version: "2012-10-17"
+          Statement:
+          - Resource:
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/DB/PostgreSQL-kUwtDO"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:qa/DB/PostgreSQL-OcYXMX"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/GUI/Node-HE5oxn"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:qa/GUI/Node-KmWdht"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:common/external/EPAOSC-nyYSR7"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/DB/Aurora-Serverless-AUU2zL"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:qa/DB/Aurora-Serverless1-LPRPLR"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:sandbox/DB/Aurora-Serverless-YwtAXj"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/ldap/ActiveDirectory-JVegFb"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/Notifications-u2ckuL"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/outlookcreds-zex2WE"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:qa/Notifications-uzJpEY"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/auth/AuthService*"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:qa/auth/AuthService*"
+            - "arn:aws:secretsmanager:us-east-1:317842710905:secret:dev/Documents-n78SLR"
+            Action: "secretsmanager:GetSecretValue"
+            Effect: "Allow"
+            Sid: "VisualEditor0"
+          - Resource:
+            - "*"
+            Action:
+            - "logs:CreateLogGroup"
+            - "logs:CreateLogStream"
+            - "logs:PutLogEvents"
+            Effect: "Allow"
+            Sid: "TestCloudWatchLog"
+          - Resource:
+            - "arn:aws:es:*:*:*"
+            Action:
+            - "es:ESHttp*"
+            - "es:Describe*"
+            - "es:Index*"
+            - "es:Search*"
+            - "es:Update*"
+            - "es:*"
+            - "sts:GetCallerIdentity"
+            - "sts:AssumeRole"
+            Effect: "Allow"
+          - Resource: "arn:aws:execute-api:us-east-1:317842710905:opensearch-api*/*/*"
+            Action: "execute-api:Invoke"
+            Effect: "Allow"
+        PolicyName: "Customer-SEMSDEV-SECRETSMANAGER"
+      - PolicyDocument:
+          Version: "2012-10-17"
+          Statement:
+          - Resource: "arn:aws:es:us-east-1:317842710905:domain/arms-semsdev-file-tracking/*"
+            Action:
+            - "es:ESHttpGet"
+            - "es:ESHttpPost"
+            Effect: "Allow"
+        PolicyName: "opensearch"
+      - PolicyDocument:
+          Version: "2012-10-17"
+          Statement:
+          - Resource:
+            - "arn:aws:s3:::opensearch-test-sites"
+            - "arn:aws:s3:::opensearch-test-sites/*"
+            Action:
+            - "s3:GetObject"
+            - "s3:ListBucket"
+            Effect: "Allow"
+            Sid: "TestingSems2DocumentsService"
+        PolicyName: "sems2-documents-s3-policy"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+        - Action: "sts:AssumeRole"
+          Effect: "Allow"
+          Principal:
+            Service: "ecs-tasks.amazonaws.com"
+          Sid: ""
+  ECSTaskDefinitionTaskdefinitionsemsfrontendtaskdefinition4108:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      Volumes: []
+      InferenceAccelerators: []
+      Memory: "4096"
+      PlacementConstraints: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets:
+        - ValueFrom: "arn:aws:secretsmanager:us-east-1:317842710905:secret:qa/auth/AuthService-hO1VCp:wam_staging_client_id::"
+          Name: "CLIENT_ID_WAM"
+        - ValueFrom: "arn:aws:secretsmanager:us-east-1:317842710905:secret:qa/auth/AuthService-hO1VCp:wam_staging_client_secret::"
+          Name: "CLIENT_SECRET_WAM"
+        - ValueFrom: "arn:aws:secretsmanager:us-east-1:317842710905:secret:qa/GUI/Node-KmWdht:CLIENT_ID::"
+          Name: "CLIENT_ID_COGNITO"
+        - ValueFrom: "arn:aws:secretsmanager:us-east-1:317842710905:secret:qa/GUI/Node-KmWdht:CLIENT_SECRET::"
+          Name: "CLIENT_SECRET_COGNITO"
+        - ValueFrom: "arn:aws:secretsmanager:us-east-1:317842710905:secret:qa/GUI/Node-KmWdht:JWT_SECRET::"
+          Name: "JWT_SECRET"
+        - ValueFrom: "arn:aws:secretsmanager:us-east-1:317842710905:secret:qa/GUI/Node-KmWdht:ESRI_API_TOKEN::"
+          Name: "ESRI_API_TOKEN"
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/sems-frontend:semantic-release-3f52cc6d"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/QA"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "qa"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "sems-frontend"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 8080
+          Protocol: "tcp"
+          HostPort: 8080
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment:
+        - Value: "name"
+          Name: "ATTR_NAME"
+        - Value: "https://wamssostg.epa.gov:443"
+          Name: "WAM_URL"
+        - Value: "preferred_username"
+          Name: "ATTR_ID"
+        - Value: "8080"
+          Name: "PORT"
+        - Value: "qa"
+          Name: "SEMS2_ENVIRONMENT"
+        - Value: "https://wamssostg.epa.gov:443/oauth2"
+          Name: "TOKEN_ISSUER"
+        - Value: "https://semsqa-fg1.epa.gov/api/auth/impersonate"
+          Name: "USER_URL"
+        - Value: "wam"
+          Name: "AUTH_METHOD"
+        - Value: "https://semsqa.auth.us-east-1.amazoncognito.com/oauth2/token"
+          Name: "TOKEN_URL_COGNITO"
+        - Value: "https://wamssostg.epa.gov:443/oauth2/rest/token"
+          Name: "TOKEN_URL"
+        - Value: "https://wamssostg.epa.gov/oam/server/logout"
+          Name: "END_SESSION_URL"
+        - Value: "custom:membersof"
+          Name: "ATTR_GROUPS"
+        - Value: "https://semsqa.auth.us-east-1.amazoncognito.com/oauth2/authorize"
+          Name: "AUTH_URL_COGNITO"
+        - Value: "active"
+          Name: "ATTR_ACTIVE"
+        - Value: "https://semsqa-fg1.epa.gov/api"
+          Name: "API_URL"
+        - Value: "3f52cc6d"
+          Name: "SEMS2_GUI_VERSION"
+        - Value: "region"
+          Name: "ATTR_REGION"
+        - Value: "type"
+          Name: "ATTR_TYPE"
+        - Value: "email"
+          Name: "ATTR_EMAIL"
+        - Value: "https://wamssostg.epa.gov:443/oauth2/rest/authorize"
+          Name: "AUTH_URL"
+        - Value: "https://semsqa-fg1.epa.gov/auth/openid/return"
+          Name: "CALLBACK_URL"
+        - Value: "disabled"
+          Name: "ATTR_DISABLED"
+        - Value: "https://semsqa-fg1.epa.gov/site-search"
+          Name: "SITE_SEARCH_URL"
+        - Value: "restricted"
+          Name: "ATTR_RESTRICTED"
+        - Value: "https://semsqa-fg1.epa.gov/api"
+          Name: "sems_api_url"
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Cpu: "2048"
+      RequiresCompatibilities:
+      - "FARGATE"
+      Family: "sems-frontend-task-definition"
+      NetworkMode: "awsvpc"
+      Tags: []
+  ECSServiceSEMSDEVFARGATEES:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::Service"
+    DeletionPolicy: "Retain"
+    Properties:
+      PlatformVersion: "1.4.0"
+      HealthCheckGracePeriodSeconds: 240
+      EnableECSManagedTags: true
+      EnableExecuteCommand: false
+      PlacementConstraints: []
+      PropagateTags: "SERVICE"
+      Cluster:
+        Ref: "ECSClusterSEMSDEVFARGATE"
+      LoadBalancers:
+      - TargetGroupArn:
+          Ref: "ElasticLoadBalancingV2TargetGroupTargetgroupsemsdevsitesearchtargetgroup3abc5927d6267a7f"
+        ContainerPort: 8080
+        ContainerName: "sems-site-search"
+      DesiredCount: 1
+      DeploymentController:
+        Type: "ECS"
+      LaunchType: "FARGATE"
+      AvailabilityZoneRebalancing: "DISABLED"
+      Role:
+        Fn::GetAtt:
+        - "IAMRoleAWSServiceRoleForECS"
+        - "Arn"
+      SchedulingStrategy: "REPLICA"
+      TaskDefinition:
+        Ref: "ECSTaskDefinitionTaskdefinitionsemssitesearchtaskdefinition252"
+      ServiceName: "sems-dev-sitesearch-service"
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          SecurityGroups:
+          - "sg-0317ecc82038f5f5d"
+          Subnets:
+          - Ref: "EC2SubnetPB"
+          - Ref: "EC2Subnet"
+          AssignPublicIp: "DISABLED"
+      DeploymentConfiguration:
+        Alarms:
+          AlarmNames: []
+          Enable: false
+          Rollback: false
+        Strategy: "ROLLING"
+        BakeTimeInMinutes: 0
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: false
+        MaximumPercent: 200
+        MinimumHealthyPercent: 100
+  ElasticLoadBalancingV2TargetGroupTargetgroupsems2searchservertargetgroup3a7f2fcd7d569008:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ElasticLoadBalancingV2::TargetGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      IpAddressType: "ipv4"
+      HealthCheckIntervalSeconds: 30
+      Matcher:
+        HttpCode: "200"
+      HealthCheckPath: "/"
+      Port: 8000
+      Targets:
+      - AvailabilityZone: "us-east-1b"
+        Port: 8000
+        Id: "10.147.140.68"
+      HealthCheckEnabled: true
+      ProtocolVersion: "HTTP1"
+      UnhealthyThresholdCount: 2
+      HealthCheckTimeoutSeconds: 5
+      Name: "sems2-search-server-target-group"
+      VpcId:
+        Ref: "EC2VPCGj"
+      HealthyThresholdCount: 5
+      HealthCheckProtocol: "HTTP"
+      TargetGroupAttributes:
+      - Value: "lb_cookie"
+        Key: "stickiness.type"
+      - Value: "86400"
+        Key: "stickiness.app_cookie.duration_seconds"
+      - Value: "1"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.count"
+      - Value: "use_load_balancer_configuration"
+        Key: "load_balancing.cross_zone.enabled"
+      - Value: "86400"
+        Key: "stickiness.lb_cookie.duration_seconds"
+      - Value: "off"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.percentage"
+      - Value: "false"
+        Key: "stickiness.enabled"
+      - Value: "off"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage"
+      - Value: "0"
+        Key: "slow_start.duration_seconds"
+      - Value: "300"
+        Key: "deregistration_delay.timeout_seconds"
+      - Value: "1"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count"
+      - Value: "off"
+        Key: "load_balancing.algorithm.anomaly_mitigation"
+      - Value: ""
+        Key: "stickiness.app_cookie.cookie_name"
+      - Value: "round_robin"
+        Key: "load_balancing.algorithm.type"
+      TargetType: "ip"
+      HealthCheckPort: "traffic-port"
+      Protocol: "HTTP"
+      Tags: []
+  ElasticLoadBalancingV2TargetGroupTargetgroupsemsdevauthvpc3targetgroupa230d16acf1b85a7:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ElasticLoadBalancingV2::TargetGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      IpAddressType: "ipv4"
+      HealthCheckIntervalSeconds: 30
+      Matcher:
+        HttpCode: "200"
+      HealthCheckPath: "/health/check"
+      Port: 8080
+      Targets:
+      - AvailabilityZone: "us-east-1a"
+        Port: 8080
+        Id: "10.145.17.175"
+      HealthCheckEnabled: true
+      ProtocolVersion: "HTTP1"
+      UnhealthyThresholdCount: 2
+      HealthCheckTimeoutSeconds: 5
+      Name: "sems-dev-auth-vpc3-target-group"
+      VpcId:
+        Ref: "EC2VPC"
+      HealthyThresholdCount: 5
+      HealthCheckProtocol: "HTTP"
+      TargetGroupAttributes:
+      - Value: "lb_cookie"
+        Key: "stickiness.type"
+      - Value: "86400"
+        Key: "stickiness.app_cookie.duration_seconds"
+      - Value: "1"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.count"
+      - Value: "use_load_balancer_configuration"
+        Key: "load_balancing.cross_zone.enabled"
+      - Value: "86400"
+        Key: "stickiness.lb_cookie.duration_seconds"
+      - Value: "off"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.percentage"
+      - Value: "false"
+        Key: "stickiness.enabled"
+      - Value: "off"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage"
+      - Value: "0"
+        Key: "slow_start.duration_seconds"
+      - Value: "300"
+        Key: "deregistration_delay.timeout_seconds"
+      - Value: "1"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count"
+      - Value: "off"
+        Key: "load_balancing.algorithm.anomaly_mitigation"
+      - Value: ""
+        Key: "stickiness.app_cookie.cookie_name"
+      - Value: "round_robin"
+        Key: "load_balancing.algorithm.type"
+      TargetType: "ip"
+      HealthCheckPort: "traffic-port"
+      Protocol: "HTTP"
+      Tags: []
+  IAMRoleCustomerECSTaskRoleOpenSearch:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::IAM::Role"
+    DeletionPolicy: "Retain"
+    Properties:
+      Path: "/"
+      MaxSessionDuration: 3600
+      RoleName: "Customer-ECS-TaskRole-OpenSearch"
+      Description: "OpenSearch role for search server"
+      Policies:
+      - PolicyDocument:
+          Version: "2012-10-17"
+          Statement:
+          - Resource: "arn:aws:es:us-east-1:317842710905:domain/arms-semsdev-file-tracking/*"
+            Action:
+            - "es:ESHttpGet"
+            - "es:ESHttpPost"
+            - "es:ESHttpPut"
+            - "es:ESHttpDelete"
+            Effect: "Allow"
+        PolicyName: "Opnesearch-cluster-access"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+        - Action: "sts:AssumeRole"
+          Effect: "Allow"
+          Principal:
+            Service: "ecs-tasks.amazonaws.com"
+          Sid: ""
+  ECSTaskDefinitionTaskdefinitionsemsuserstaskdefinition74:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      Volumes: []
+      InferenceAccelerators: []
+      Memory: "4096"
+      PlacementConstraints: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/sems-users:development-ab1dd210"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/DEV"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "dev"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "sems-users"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 8080
+          Protocol: "tcp"
+          HostPort: 8080
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment:
+        - Value: "ab1dd210"
+          Name: "SEMS2_USERS_VERSION"
+        - Value: "CN=SEMS_Outlook"
+          Name: "sems_ldap_outlookGroup"
+        - Value: "qa/Notifications"
+          Name: "sems_secretmanager_notificationsecretname"
+        - Value: "CN=SEMS_Global_Test"
+          Name: "sems_ldap_globalGroup"
+        - Value: "dev/ldap/ActiveDirectory"
+          Name: "sems_secretmanager_ldapsecretname"
+        - Value: "CN=SEMS_Active"
+          Name: "sems_ldap_activeGroup"
+        - Value: "us-east-1"
+          Name: "sems_secretmanager_regionname"
+        - Value: ""
+          Name: "CATALINA_OPTS"
+        - Value: "qa/DB/Aurora-Serverless1"
+          Name: "sems_secretmanager_dbsecretname"
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Cpu: "2048"
+      RequiresCompatibilities:
+      - "FARGATE"
+      Family: "sems-users-task-definition"
+      NetworkMode: "awsvpc"
+      Tags: []
+  ECSClusterSEMSDEVFARGATE:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::Cluster"
+    DeletionPolicy: "Retain"
+    Properties:
+      CapacityProviders:
+      - "FARGATE"
+      - "FARGATE_SPOT"
+      ClusterName: "SEMS-DEV-FARGATE"
+      ClusterSettings:
+      - Value: "enabled"
+        Name: "containerInsights"
+      DefaultCapacityProviderStrategy: []
+      Tags:
+      - Value: "dev-fargate"
+        Key: "sems_environment"
+  ECSTaskDefinitionTaskdefinitionquickscoredevtd10:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      InferenceAccelerators: []
+      Memory: "3072"
+      PlacementConstraints: []
+      Cpu: "1024"
+      RequiresCompatibilities:
+      - "FARGATE"
+      NetworkMode: "awsvpc"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      RuntimePlatform:
+        OperatingSystemFamily: "LINUX"
+        CpuArchitecture: "X86_64"
+      Volumes: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/quickscore:release-df6c45c5"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/quickscore-td"
+            mode: "non-blocking"
+            max-buffer-size: "25m"
+            awslogs-create-group: "true"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "ecs"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "quickscore"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 80
+          AppProtocol: "http"
+          Protocol: "tcp"
+          HostPort: 80
+          Name: "quickscore-5173-tcp"
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment: []
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Family: "quickscore-dev-td"
+      Tags: []
+  EC2SubnetAe:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Subnet"
+    DeletionPolicy: "Retain"
+    Properties:
+      MapPublicIpOnLaunch: false
+      EnableDns64: false
+      VpcId:
+        Ref: "EC2VPC"
+      AvailabilityZoneId: "use1-az2"
+      PrivateDnsNameOptionsOnLaunch:
+        EnableResourceNameDnsARecord: false
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      CidrBlock: "10.145.18.128/25"
+      Ipv6Native: false
+      Ipv6CidrBlock: "2620:117:5200:205::/64"
+      Tags:
+      - Value: "Terraform"
+        Key: "Deployment"
+      - Value: "dev3"
+        Key: "Environment"
+      - Value: "https://gitlab.epa.gov/task7/infrastructure/terraform/aws/account-mgmt/sems-dev"
+        Key: "GitlabProject"
+      - Value: "sems-dev3-us-east-1-app-az3-subnet"
+        Key: "Name"
+      - Value: "Task7"
+        Key: "Owner"
+      - Value: "EPA.ISAH.SEMS"
+        Key: "cloudid"
+  ElasticLoadBalancingV2TargetGroupTargetgroupsemsqafrontendtargetgroupd737465cbc5938e2:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ElasticLoadBalancingV2::TargetGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      IpAddressType: "ipv4"
+      HealthCheckIntervalSeconds: 30
+      Matcher:
+        HttpCode: "200,302"
+      HealthCheckPath: "/"
+      Port: 8080
+      Targets:
+      - AvailabilityZone: "us-east-1a"
+        Port: 8080
+        Id: "10.147.140.54"
+      HealthCheckEnabled: true
+      ProtocolVersion: "HTTP1"
+      UnhealthyThresholdCount: 2
+      HealthCheckTimeoutSeconds: 5
+      Name: "sems-qa-frontend-target-group"
+      VpcId:
+        Ref: "EC2VPCGj"
+      HealthyThresholdCount: 5
+      HealthCheckProtocol: "HTTP"
+      TargetGroupAttributes:
+      - Value: "lb_cookie"
+        Key: "stickiness.type"
+      - Value: "86400"
+        Key: "stickiness.app_cookie.duration_seconds"
+      - Value: "1"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.count"
+      - Value: "use_load_balancer_configuration"
+        Key: "load_balancing.cross_zone.enabled"
+      - Value: "86400"
+        Key: "stickiness.lb_cookie.duration_seconds"
+      - Value: "off"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.percentage"
+      - Value: "false"
+        Key: "stickiness.enabled"
+      - Value: "off"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage"
+      - Value: "0"
+        Key: "slow_start.duration_seconds"
+      - Value: "300"
+        Key: "deregistration_delay.timeout_seconds"
+      - Value: "1"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count"
+      - Value: "off"
+        Key: "load_balancing.algorithm.anomaly_mitigation"
+      - Value: ""
+        Key: "stickiness.app_cookie.cookie_name"
+      - Value: "round_robin"
+        Key: "load_balancing.algorithm.type"
+      TargetType: "ip"
+      HealthCheckPort: "traffic-port"
+      Protocol: "HTTP"
+      Tags: []
+  ECSTaskDefinitionTaskdefinitionsemsapitaskdefinition2167:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      Volumes: []
+      InferenceAccelerators: []
+      Memory: "4096"
+      PlacementConstraints: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/sems-api:user-search-update-26e84ed2"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/DEV"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "dev"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "sems-api"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 8080
+          Protocol: "tcp"
+          HostPort: 8080
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment:
+        - Value: "https://wamssostg.epa.gov:443/oauth2/rest/security"
+          Name: "wam_jwks_url"
+        - Value: "common/external/EPAOSC"
+          Name: "sems_epaosc_secretname"
+        - Value: "26e84ed2"
+          Name: "SEMS2_API_VERSION"
+        - Value: "https://semsdev-fg1.epa.gov/search-server/"
+          Name: "sems_docsearch_baseUrl"
+        - Value: "-Xms10240m -Xmx10240m -XX:+UseParallelGC -XX:+HeapDumpOnOutOfMemoryError\
+            \ -XX:HeapDumpPath=SEMS-M-Leak.hprof"
+          Name: "CATALINA_OPTS"
+        - Value: "postgres/password@hostname:5432/placeholder"
+          Name: "sems_postgres_connectionstring"
+        - Value: "us-east-1"
+          Name: "sems_epaosc_regionname"
+        - Value: "https://wamssostg.epa.gov:443/oauth2"
+          Name: "wam_auth_url"
+        - Value: "30000"
+          Name: "connectiontimeout"
+        - Value: "600000"
+          Name: "idletimeout"
+        - Value: "dev/DB/Aurora-Serverless"
+          Name: "sems_secretmanager_secretname"
+        - Value: "dev"
+          Name: "SEMS2_ENVIRONMENT"
+        - Value: "us-east-1"
+          Name: "sems_secretmanager_regionname"
+        - Value: "32"
+          Name: "maxpoolsize"
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Cpu: "2048"
+      RequiresCompatibilities:
+      - "FARGATE"
+      Family: "sems-api-task-definition"
+      NetworkMode: "awsvpc"
+      Tags: []
+  ECSTaskDefinitionTaskdefinitionsemsapitaskdefinition2164:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      Volumes: []
+      InferenceAccelerators: []
+      Memory: "4096"
+      PlacementConstraints: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/sems-api:semantic-release-f9da79b0"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/QA"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "qa"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "sems-api"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 8080
+          Protocol: "tcp"
+          HostPort: 8080
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment:
+        - Value: "https://wamssostg.epa.gov:443/oauth2/rest/security"
+          Name: "wam_jwks_url"
+        - Value: "common/external/EPAOSC"
+          Name: "sems_epaosc_secretname"
+        - Value: "qa/DB/Aurora-Serverless1"
+          Name: "sems_secretmanager_secretname"
+        - Value: "https://semsdev-fg1.epa.gov/search-server/"
+          Name: "sems_docsearch_baseUrl"
+        - Value: "-Xms10240m -Xmx10240m -XX:+UseParallelGC -XX:+HeapDumpOnOutOfMemoryError\
+            \ -XX:HeapDumpPath=SEMS-M-Leak.hprof"
+          Name: "CATALINA_OPTS"
+        - Value: "postgres/password@hostname:5432/placeholder"
+          Name: "sems_postgres_connectionstring"
+        - Value: "us-east-1"
+          Name: "sems_epaosc_regionname"
+        - Value: "https://wamssostg.epa.gov:443/oauth2"
+          Name: "wam_auth_url"
+        - Value: "qa"
+          Name: "SEMS2_ENVIRONMENT"
+        - Value: "f9da79b0"
+          Name: "SEMS2_API_VERSION"
+        - Value: "30000"
+          Name: "connectiontimeout"
+        - Value: "600000"
+          Name: "idletimeout"
+        - Value: "us-east-1"
+          Name: "sems_secretmanager_regionname"
+        - Value: "32"
+          Name: "maxpoolsize"
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Cpu: "2048"
+      RequiresCompatibilities:
+      - "FARGATE"
+      Family: "sems-api-task-definition"
+      NetworkMode: "awsvpc"
+      Tags: []
+  ECSServiceSEMSDEVFARGATEDY:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::Service"
+    DeletionPolicy: "Retain"
+    Properties:
+      PlatformVersion: "LATEST"
+      HealthCheckGracePeriodSeconds: 0
+      EnableECSManagedTags: true
+      EnableExecuteCommand: false
+      PlacementConstraints: []
+      Cluster:
+        Ref: "ECSClusterSEMSDEVFARGATE"
+      LoadBalancers:
+      - TargetGroupArn:
+          Ref: "ElasticLoadBalancingV2TargetGroupTargetgroupsemsqaapitargetgroup852576ee0368b7b1"
+        ContainerPort: 8080
+        ContainerName: "sems-api"
+      DesiredCount: 1
+      DeploymentController:
+        Type: "ECS"
+      LaunchType: "FARGATE"
+      AvailabilityZoneRebalancing: "DISABLED"
+      Role:
+        Fn::GetAtt:
+        - "IAMRoleAWSServiceRoleForECS"
+        - "Arn"
+      SchedulingStrategy: "REPLICA"
+      TaskDefinition:
+        Ref: "ECSTaskDefinitionTaskdefinitionsemsapitaskdefinition2164"
+      ServiceName: "sems-qa-api-service"
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          SecurityGroups:
+          - "sg-0bb525d2ffce8c12e"
+          Subnets:
+          - Ref: "EC2SubnetPB"
+          - Ref: "EC2Subnet"
+          AssignPublicIp: "DISABLED"
+      DeploymentConfiguration:
+        Alarms:
+          AlarmNames: []
+          Enable: false
+          Rollback: false
+        Strategy: "ROLLING"
+        BakeTimeInMinutes: 0
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: false
+        MaximumPercent: 200
+        MinimumHealthyPercent: 100
+  ECSServiceSEMSDEVFARGATEE9:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::Service"
+    DeletionPolicy: "Retain"
+    Properties:
+      PlatformVersion: "LATEST"
+      HealthCheckGracePeriodSeconds: 0
+      EnableECSManagedTags: true
+      EnableExecuteCommand: false
+      PlacementConstraints: []
+      PropagateTags: "SERVICE"
+      Cluster:
+        Ref: "ECSClusterSEMSDEVFARGATE"
+      LoadBalancers:
+      - TargetGroupArn:
+          Ref: "ElasticLoadBalancingV2TargetGroupTargetgroupsemsdevfrontendtargetgroupc6d0fba755bab77f"
+        ContainerPort: 8080
+        ContainerName: "sems-frontend"
+      DesiredCount: 1
+      DeploymentController:
+        Type: "ECS"
+      LaunchType: "FARGATE"
+      AvailabilityZoneRebalancing: "DISABLED"
+      Role:
+        Fn::GetAtt:
+        - "IAMRoleAWSServiceRoleForECS"
+        - "Arn"
+      SchedulingStrategy: "REPLICA"
+      TaskDefinition:
+        Ref: "ECSTaskDefinitionTaskdefinitionsemsfrontendtaskdefinition4109"
+      ServiceName: "sems-dev-frontend-service"
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          SecurityGroups:
+          - "sg-0317ecc82038f5f5d"
+          Subnets:
+          - Ref: "EC2SubnetPB"
+          - Ref: "EC2Subnet"
+          AssignPublicIp: "DISABLED"
+      DeploymentConfiguration:
+        Strategy: "ROLLING"
+        BakeTimeInMinutes: 0
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: false
+        MaximumPercent: 200
+        MinimumHealthyPercent: 100
+  ECSTaskDefinitionTaskdefinitionsemsdocumentsdevtd15:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      Volumes: []
+      InferenceAccelerators: []
+      Memory: "4096"
+      PlacementConstraints: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/sems-documents:development-514a1247"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/DEV"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "dev"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "sems-documents"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 8080
+          Protocol: "tcp"
+          HostPort: 8080
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment:
+        - Value: "dev/Documents"
+          Name: "sems_secretmanager_documents"
+        - Value: "dev/DB/Aurora-Serverless"
+          Name: "sems_secretmanager_database"
+        - Value: ""
+          Name: "CATALINA_OPTS"
+        - Value: "us-east-1"
+          Name: "sems_secretmanager_regionname"
+        - Value: "514a1247"
+          Name: "SEMS2_DOCUMENTS_VERSION"
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Cpu: "2048"
+      RequiresCompatibilities:
+      - "FARGATE"
+      Family: "sems-documents-dev-td"
+      NetworkMode: "awsvpc"
+      Tags: []
+  ECSServiceSEMSDEVFARGATE:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::Service"
+    DeletionPolicy: "Retain"
+    Properties:
+      PlatformVersion: "LATEST"
+      HealthCheckGracePeriodSeconds: 0
+      EnableECSManagedTags: true
+      EnableExecuteCommand: true
+      PlacementConstraints: []
+      PropagateTags: "SERVICE"
+      Cluster:
+        Ref: "ECSClusterSEMSDEVFARGATE"
+      LoadBalancers:
+      - TargetGroupArn:
+          Ref: "ElasticLoadBalancingV2TargetGroupTargetgroupsemsdevapitargetgroup129db84cb1b8dc3f"
+        ContainerPort: 8080
+        ContainerName: "sems-api"
+      DesiredCount: 1
+      DeploymentController:
+        Type: "ECS"
+      LaunchType: "FARGATE"
+      AvailabilityZoneRebalancing: "DISABLED"
+      Role:
+        Fn::GetAtt:
+        - "IAMRoleAWSServiceRoleForECS"
+        - "Arn"
+      SchedulingStrategy: "REPLICA"
+      TaskDefinition:
+        Ref: "ECSTaskDefinitionTaskdefinitionsemsapitaskdefinition2167"
+      ServiceName: "sems-dev-api-service"
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          SecurityGroups:
+          - "sg-0317ecc82038f5f5d"
+          Subnets:
+          - Ref: "EC2SubnetPB"
+          - Ref: "EC2Subnet"
+          AssignPublicIp: "DISABLED"
+      DeploymentConfiguration:
+        Alarms:
+          AlarmNames: []
+          Enable: false
+          Rollback: false
+        Strategy: "ROLLING"
+        BakeTimeInMinutes: 0
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: false
+        MaximumPercent: 200
+        MinimumHealthyPercent: 100
+  ECSTaskDefinitionTaskdefinitionsems2searchservertd43:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskRoleOpenSearch"
+        - "Arn"
+      InferenceAccelerators: []
+      Memory: "3072"
+      PlacementConstraints: []
+      Cpu: "1024"
+      RequiresCompatibilities:
+      - "FARGATE"
+      NetworkMode: "awsvpc"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      RuntimePlatform:
+        OperatingSystemFamily: "LINUX"
+        CpuArchitecture: "X86_64"
+      Volumes: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/sems2-search-server:development-2ee17235"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/sems2-search-server-td"
+            mode: "non-blocking"
+            max-buffer-size: "25m"
+            awslogs-create-group: "true"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "ecs"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "sems2-search-server"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 8000
+          AppProtocol: "http"
+          Protocol: "tcp"
+          HostPort: 8000
+          Name: "sems2-search-server-8000-tcp"
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment:
+        - Value: "all-regions-document-search-alias"
+          Name: "TARGET_INDEX_NAME"
+        - Value: "us-east-1"
+          Name: "AWS_REGION"
+        - Value: ""
+          Name: "API_KEY"
+        - Value: "vpc-arms-semsdev-file-tracking-2mcbyeeottyf2s3t5szd7j2sza.us-east-1.es.amazonaws.com"
+          Name: "OPENSEARCH_URL"
+        - Value: "es"
+          Name: "AWS_SERVICE"
+        - Value: "1.1.0"
+          Name: "DTO_SCHEMA_VERSION"
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Family: "sems2-search-server-td"
+      Tags: []
+  EC2SubnetHb:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Subnet"
+    DeletionPolicy: "Retain"
+    Properties:
+      MapPublicIpOnLaunch: false
+      EnableDns64: false
+      VpcId:
+        Ref: "EC2VPC"
+      AvailabilityZoneId: "use1-az1"
+      PrivateDnsNameOptionsOnLaunch:
+        EnableResourceNameDnsARecord: false
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      CidrBlock: "10.145.18.0/25"
+      Ipv6Native: false
+      Ipv6CidrBlock: "2620:117:5200:204::/64"
+      Tags:
+      - Value: "Task7"
+        Key: "Owner"
+      - Value: "https://gitlab.epa.gov/task7/infrastructure/terraform/aws/account-mgmt/sems-dev"
+        Key: "GitlabProject"
+      - Value: "Terraform"
+        Key: "Deployment"
+      - Value: "dev3"
+        Key: "Environment"
+      - Value: "sems-dev3-us-east-1-app-az2-subnet"
+        Key: "Name"
+      - Value: "EPA.ISAH.SEMS"
+        Key: "cloudid"
+  EC2Subnet:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Subnet"
+    DeletionPolicy: "Retain"
+    Properties:
+      MapPublicIpOnLaunch: false
+      EnableDns64: false
+      VpcId:
+        Ref: "EC2VPCGj"
+      AvailabilityZoneId: "use1-az6"
+      PrivateDnsNameOptionsOnLaunch:
+        EnableResourceNameDnsARecord: false
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      CidrBlock: "10.147.140.32/27"
+      Ipv6Native: false
+      Ipv6CidrBlock: "2620:117:5201:2503::/64"
+      Tags:
+      - Value: "dev"
+        Key: "Environment"
+      - Value: "Task7"
+        Key: "Owner"
+      - Value: "Terraform"
+        Key: "Deployment"
+      - Value: "Terraform"
+        Key: "CreatedBy"
+      - Value: "sems-dev-us-east-1-web-az1-subnet"
+        Key: "Name"
+      - Value: "https://gitlab-scm-prod.aws.epa.gov/task7/infrastructure/terraform/aws/account-mgmt/sems-dev"
+        Key: "GitlabProject"
+      - Value: "EPA.ISAH.SEMS"
+        Key: "cloudid"
+  CloudWatchAlarmApplicationInsightsDevFargateResourceGroupECSContainerInsightsMemoryUtilizedSEMSDEVFARGATE:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::CloudWatch::Alarm"
+    DeletionPolicy: "Retain"
+    Properties:
+      ComparisonOperator: "GreaterThanOrEqualToThreshold"
+      TreatMissingData: "ignore"
+      EvaluationPeriods: 2
+      OKActions: []
+      AlarmActions: []
+      ActionsEnabled: true
+      Metrics:
+      - Label: "MemoryUtilized"
+        Expression: "m3_MemoryUtilized/m3_MemoryReserved"
+        Id: "m3"
+      - Label: "input"
+        MetricStat:
+          Period: 300
+          Metric:
+            MetricName: "MemoryUtilized"
+            Dimensions:
+            - Value:
+                Ref: "ECSClusterSEMSDEVFARGATE"
+              Name: "ClusterName"
+            Namespace: "ECS/ContainerInsights"
+          Stat: "Average"
+          Unit: "Megabytes"
+        Id: "m3_MemoryUtilized"
+        ReturnData: false
+      - Label: "input"
+        MetricStat:
+          Period: 300
+          Metric:
+            MetricName: "MemoryReserved"
+            Dimensions:
+            - Value:
+                Ref: "ECSClusterSEMSDEVFARGATE"
+              Name: "ClusterName"
+            Namespace: "ECS/ContainerInsights"
+          Stat: "Average"
+          Unit: "Megabytes"
+        Id: "m3_MemoryReserved"
+        ReturnData: false
+      AlarmDescription: "This is math expression alarm created and managed by the\
+        \ CloudWatch Application Insights. To make changes please go to your application's\
+        \ configuration in Application Insights"
+      AlarmName: "ApplicationInsights/Dev-Fargate-Resource-Group/ECS/ContainerInsights/MemoryUtilized/SEMS-DEV-FARGATE/"
+      InsufficientDataActions: []
+      DatapointsToAlarm: 2
+      Tags:
+      - Value: "TRUE"
+        Key: "ApplicationInsightsManaged"
+      Threshold: 0.9
+  EC2SubnetCv:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Subnet"
+    DeletionPolicy: "Retain"
+    Properties:
+      MapPublicIpOnLaunch: false
+      EnableDns64: false
+      VpcId:
+        Ref: "EC2VPCGj"
+      AvailabilityZoneId: "use1-az2"
+      PrivateDnsNameOptionsOnLaunch:
+        EnableResourceNameDnsARecord: false
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      CidrBlock: "10.147.141.32/27"
+      Ipv6Native: false
+      Ipv6CidrBlock: "2620:117:5201:2505::/64"
+      Tags:
+      - Value: "dev"
+        Key: "Environment"
+      - Value: "https://gitlab.epa.gov/task7/infrastructure/terraform/aws/account-mgmt/sems-dev"
+        Key: "GitlabProject"
+      - Value: "sems-dev-us-east-1-web-az3-subnet"
+        Key: "Name"
+      - Value: "Terraform"
+        Key: "Deployment"
+      - Value: "EPA.ISAH.SEMS"
+        Key: "cloudid"
+      - Value: "Task7"
+        Key: "Owner"
+  CloudWatchAlarmApplicationInsightsDevFargateResourceGroupECSContainerInsightsCpuUtilizedSEMSDEVFARGATE:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::CloudWatch::Alarm"
+    DeletionPolicy: "Retain"
+    Properties:
+      ComparisonOperator: "GreaterThanOrEqualToThreshold"
+      TreatMissingData: "ignore"
+      EvaluationPeriods: 2
+      OKActions: []
+      AlarmActions: []
+      ActionsEnabled: true
+      Metrics:
+      - Label: "CpuUtilized"
+        Expression: "m1_CpuUtilized/m1_CpuReserved"
+        Id: "m1"
+      - Label: "input"
+        MetricStat:
+          Period: 300
+          Metric:
+            MetricName: "CpuUtilized"
+            Dimensions:
+            - Value:
+                Ref: "ECSClusterSEMSDEVFARGATE"
+              Name: "ClusterName"
+            Namespace: "ECS/ContainerInsights"
+          Stat: "Average"
+          Unit: "None"
+        Id: "m1_CpuUtilized"
+        ReturnData: false
+      - Label: "input"
+        MetricStat:
+          Period: 300
+          Metric:
+            MetricName: "CpuReserved"
+            Dimensions:
+            - Value:
+                Ref: "ECSClusterSEMSDEVFARGATE"
+              Name: "ClusterName"
+            Namespace: "ECS/ContainerInsights"
+          Stat: "Average"
+          Unit: "None"
+        Id: "m1_CpuReserved"
+        ReturnData: false
+      AlarmDescription: "This is math expression alarm created and managed by the\
+        \ CloudWatch Application Insights. To make changes please go to your application's\
+        \ configuration in Application Insights"
+      AlarmName: "ApplicationInsights/Dev-Fargate-Resource-Group/ECS/ContainerInsights/CpuUtilized/SEMS-DEV-FARGATE/"
+      InsufficientDataActions: []
+      DatapointsToAlarm: 2
+      Tags:
+      - Value: "TRUE"
+        Key: "ApplicationInsightsManaged"
+      Threshold: 0.9
+  IAMRoleAWSServiceRoleForECS:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::IAM::Role"
+    DeletionPolicy: "Retain"
+    Properties:
+      Path: "/aws-service-role/ecs.amazonaws.com/"
+      ManagedPolicyArns:
+      - "arn:aws:iam::aws:policy/aws-service-role/AmazonECSServiceRolePolicy"
+      MaxSessionDuration: 3600
+      RoleName: "AWSServiceRoleForECS"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+        - Action: "sts:AssumeRole"
+          Effect: "Allow"
+          Principal:
+            Service: "ecs.amazonaws.com"
+  CloudWatchAlarmApplicationInsightsDevFargateResourceGroupECSContainerInsightsNetworkRxBytesSEMSDEVFARGATE:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::CloudWatch::Alarm"
+    DeletionPolicy: "Retain"
+    Properties:
+      ThresholdMetricId: "m2"
+      AlarmActions: []
+      ComparisonOperator: "LessThanLowerOrGreaterThanUpperThreshold"
+      ActionsEnabled: true
+      Metrics:
+      - Label: "NetworkRxBytes"
+        Expression: "ANOMALY_DETECTION_BAND(m2_anomalyDetection, 50.00)"
+        Id: "m2"
+      - Label: "input"
+        MetricStat:
+          Period: 300
+          Metric:
+            MetricName: "NetworkRxBytes"
+            Dimensions:
+            - Value:
+                Ref: "ECSClusterSEMSDEVFARGATE"
+              Name: "ClusterName"
+            Namespace: "ECS/ContainerInsights"
+          Stat: "Average"
+          Unit: "Bytes/Second"
+        Id: "m2_anomalyDetection"
+        ReturnData: true
+      AlarmDescription: "This is an anomaly detection alarm created and managed by\
+        \ the CloudWatch Application Insights. To make changes please go to your application's\
+        \ configuration in Application Insights"
+      AlarmName: "ApplicationInsights/Dev-Fargate-Resource-Group/ECS/ContainerInsights/NetworkRxBytes/SEMS-DEV-FARGATE/"
+      EvaluationPeriods: 3
+      InsufficientDataActions: []
+      DatapointsToAlarm: 3
+      OKActions: []
+      Tags:
+      - Value: "TRUE"
+        Key: "ApplicationInsightsManaged"
+  ECSTaskDefinitionTaskdefinitionsemsqaopensearchdashboardtd5:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      InferenceAccelerators: []
+      Memory: "3072"
+      PlacementConstraints: []
+      Cpu: "1024"
+      RequiresCompatibilities:
+      - "FARGATE"
+      NetworkMode: "awsvpc"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      RuntimePlatform:
+        OperatingSystemFamily: "LINUX"
+        CpuArchitecture: "X86_64"
+      Volumes: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/opensearch-dashboard:sems-11673-6e2393b2"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/sems-qa-opensearch-dashboard-td"
+            awslogs-create-group: "true"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "ecs"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "opensearch"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 80
+          AppProtocol: "http"
+          Protocol: "tcp"
+          HostPort: 80
+          Name: "opensearch-80-tcp"
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment: []
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Family: "sems-qa-opensearch-dashboard-td"
+      Tags: []
+  ElasticLoadBalancingV2TargetGroupTargetgroupquickscoretargetgroup5ebcc0c769b2a3ac:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ElasticLoadBalancingV2::TargetGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      IpAddressType: "ipv4"
+      HealthCheckIntervalSeconds: 30
+      Matcher:
+        HttpCode: "200"
+      HealthCheckPath: "/"
+      Port: 5173
+      Targets:
+      - AvailabilityZone: "us-east-1a"
+        Port: 80
+        Id: "10.145.17.223"
+      HealthCheckEnabled: true
+      ProtocolVersion: "HTTP1"
+      UnhealthyThresholdCount: 2
+      HealthCheckTimeoutSeconds: 5
+      Name: "quickscore-target-group"
+      VpcId:
+        Ref: "EC2VPC"
+      HealthyThresholdCount: 5
+      HealthCheckProtocol: "HTTP"
+      TargetGroupAttributes:
+      - Value: "lb_cookie"
+        Key: "stickiness.type"
+      - Value: "86400"
+        Key: "stickiness.app_cookie.duration_seconds"
+      - Value: "1"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.count"
+      - Value: "use_load_balancer_configuration"
+        Key: "load_balancing.cross_zone.enabled"
+      - Value: "86400"
+        Key: "stickiness.lb_cookie.duration_seconds"
+      - Value: "off"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.percentage"
+      - Value: "false"
+        Key: "stickiness.enabled"
+      - Value: "off"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage"
+      - Value: "0"
+        Key: "slow_start.duration_seconds"
+      - Value: "300"
+        Key: "deregistration_delay.timeout_seconds"
+      - Value: "1"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count"
+      - Value: "off"
+        Key: "load_balancing.algorithm.anomaly_mitigation"
+      - Value: ""
+        Key: "stickiness.app_cookie.cookie_name"
+      - Value: "round_robin"
+        Key: "load_balancing.algorithm.type"
+      TargetType: "ip"
+      HealthCheckPort: "traffic-port"
+      Protocol: "HTTP"
+      Tags: []
+  ElasticLoadBalancingV2TargetGroupTargetgroupsemsqanotiftargetgroup050f78e9f7dd9d60:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ElasticLoadBalancingV2::TargetGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      IpAddressType: "ipv4"
+      HealthCheckIntervalSeconds: 30
+      Matcher:
+        HttpCode: "200"
+      HealthCheckPath: "/notification/healthcheck"
+      Port: 8080
+      Targets:
+      - AvailabilityZone: "us-east-1b"
+        Port: 8080
+        Id: "10.147.140.71"
+      HealthCheckEnabled: true
+      ProtocolVersion: "HTTP1"
+      UnhealthyThresholdCount: 2
+      HealthCheckTimeoutSeconds: 5
+      Name: "sems-qa-notif-target-group"
+      VpcId:
+        Ref: "EC2VPCGj"
+      HealthyThresholdCount: 5
+      HealthCheckProtocol: "HTTP"
+      TargetGroupAttributes:
+      - Value: "lb_cookie"
+        Key: "stickiness.type"
+      - Value: "86400"
+        Key: "stickiness.app_cookie.duration_seconds"
+      - Value: "1"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.count"
+      - Value: "use_load_balancer_configuration"
+        Key: "load_balancing.cross_zone.enabled"
+      - Value: "86400"
+        Key: "stickiness.lb_cookie.duration_seconds"
+      - Value: "off"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.percentage"
+      - Value: "false"
+        Key: "stickiness.enabled"
+      - Value: "off"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage"
+      - Value: "0"
+        Key: "slow_start.duration_seconds"
+      - Value: "300"
+        Key: "deregistration_delay.timeout_seconds"
+      - Value: "1"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count"
+      - Value: "off"
+        Key: "load_balancing.algorithm.anomaly_mitigation"
+      - Value: ""
+        Key: "stickiness.app_cookie.cookie_name"
+      - Value: "round_robin"
+        Key: "load_balancing.algorithm.type"
+      TargetType: "ip"
+      HealthCheckPort: "traffic-port"
+      Protocol: "HTTP"
+      Tags: []
+  ElasticLoadBalancingV2TargetGroupTargetgroupsemsdevnotiftargetgroup8676e2fceb1aee88:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ElasticLoadBalancingV2::TargetGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      IpAddressType: "ipv4"
+      HealthCheckIntervalSeconds: 30
+      Matcher:
+        HttpCode: "200"
+      HealthCheckPath: "/notification/healthcheck"
+      Port: 8080
+      Targets:
+      - AvailabilityZone: "us-east-1c"
+        Port: 8080
+        Id: "10.147.141.51"
+      HealthCheckEnabled: true
+      ProtocolVersion: "HTTP1"
+      UnhealthyThresholdCount: 2
+      HealthCheckTimeoutSeconds: 5
+      Name: "sems-dev-notif-target-group"
+      VpcId:
+        Ref: "EC2VPCGj"
+      HealthyThresholdCount: 5
+      HealthCheckProtocol: "HTTP"
+      TargetGroupAttributes:
+      - Value: "lb_cookie"
+        Key: "stickiness.type"
+      - Value: "86400"
+        Key: "stickiness.app_cookie.duration_seconds"
+      - Value: "1"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.count"
+      - Value: "use_load_balancer_configuration"
+        Key: "load_balancing.cross_zone.enabled"
+      - Value: "86400"
+        Key: "stickiness.lb_cookie.duration_seconds"
+      - Value: "off"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.percentage"
+      - Value: "false"
+        Key: "stickiness.enabled"
+      - Value: "off"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage"
+      - Value: "0"
+        Key: "slow_start.duration_seconds"
+      - Value: "300"
+        Key: "deregistration_delay.timeout_seconds"
+      - Value: "1"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count"
+      - Value: "off"
+        Key: "load_balancing.algorithm.anomaly_mitigation"
+      - Value: ""
+        Key: "stickiness.app_cookie.cookie_name"
+      - Value: "round_robin"
+        Key: "load_balancing.algorithm.type"
+      TargetType: "ip"
+      HealthCheckPort: "traffic-port"
+      Protocol: "HTTP"
+      Tags: []
+  ECSTaskDefinitionTaskdefinitionsemsnotifqatd71:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      Volumes: []
+      InferenceAccelerators: []
+      Memory: "4096"
+      PlacementConstraints: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/sems-notifications:semantic-release-3accc3cf"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/QA"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "qa"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "sems-notif"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 8080
+          Protocol: "tcp"
+          HostPort: 8080
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment:
+        - Value: "smtp.epa.gov"
+          Name: "spring_mail_host"
+        - Value: "SEMS_Test@epa.gov"
+          Name: "sems_tribeAdmins_email"
+        - Value: "qa/DB/Aurora-Serverless1"
+          Name: "sems_secretmanager_secretname"
+        - Value: "3accc3cf"
+          Name: "SEMS2_NOTIF_VERSION"
+        - Value: "-Xms10240m -Xmx10240m -XX:+UseParallelGC -XX:+HeapDumpOnOutOfMemoryError\
+            \ -XX:HeapDumpPath=SEMS-M-Leak.hprof"
+          Name: "CATALINA_OPTS"
+        - Value: "postgres/password@hostname:5432/placeholder"
+          Name: "sems_postgres_connectionstring"
+        - Value: "30000"
+          Name: "connectiontimeout"
+        - Value: "semsqa-fg1.epa.gov"
+          Name: "sems_application_hostname"
+        - Value: "600000"
+          Name: "idletimeout"
+        - Value: "130"
+          Name: "maxpoolsize"
+        - Value: "us-east-1"
+          Name: "sems_secretmanager_regionname"
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Cpu: "2048"
+      RequiresCompatibilities:
+      - "FARGATE"
+      Family: "sems-notif-qa-td"
+      NetworkMode: "awsvpc"
+      Tags: []
+  ECSServiceSEMSDEVFARGATEKl:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::Service"
+    DeletionPolicy: "Retain"
+    Properties:
+      PlatformVersion: "LATEST"
+      HealthCheckGracePeriodSeconds: 150
+      EnableECSManagedTags: true
+      EnableExecuteCommand: false
+      PlacementConstraints: []
+      PropagateTags: "SERVICE"
+      Cluster:
+        Ref: "ECSClusterSEMSDEVFARGATE"
+      LoadBalancers:
+      - TargetGroupArn:
+          Ref: "ElasticLoadBalancingV2TargetGroupTargetgroupsemsqasitesearchtargetgroup84f17422bfde2861"
+        ContainerPort: 8080
+        ContainerName: "sems-site-search"
+      DesiredCount: 1
+      DeploymentController:
+        Type: "ECS"
+      LaunchType: "FARGATE"
+      AvailabilityZoneRebalancing: "DISABLED"
+      Role:
+        Fn::GetAtt:
+        - "IAMRoleAWSServiceRoleForECS"
+        - "Arn"
+      SchedulingStrategy: "REPLICA"
+      TaskDefinition:
+        Ref: "ECSTaskDefinitionTaskdefinitionsemssitesearchtaskdefinition257"
+      ServiceName: "sems-qa-sitesearch-service"
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          SecurityGroups:
+          - "sg-0bb525d2ffce8c12e"
+          Subnets:
+          - Ref: "EC2SubnetPB"
+          - Ref: "EC2Subnet"
+          AssignPublicIp: "DISABLED"
+      DeploymentConfiguration:
+        Strategy: "ROLLING"
+        BakeTimeInMinutes: 0
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: false
+        MaximumPercent: 200
+        MinimumHealthyPercent: 100
+  ElasticLoadBalancingV2TargetGroupTargetgroupsemsdevapitargetgroup129db84cb1b8dc3f:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ElasticLoadBalancingV2::TargetGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      IpAddressType: "ipv4"
+      HealthCheckIntervalSeconds: 30
+      Matcher:
+        HttpCode: "200"
+      HealthCheckPath: "/api/test/add/1/2"
+      Port: 8080
+      Targets:
+      - AvailabilityZone: "us-east-1a"
+        Port: 8080
+        Id: "10.147.140.45"
+      HealthCheckEnabled: true
+      ProtocolVersion: "HTTP1"
+      UnhealthyThresholdCount: 3
+      HealthCheckTimeoutSeconds: 5
+      Name: "sems-dev-api-target-group"
+      VpcId:
+        Ref: "EC2VPCGj"
+      HealthyThresholdCount: 5
+      HealthCheckProtocol: "HTTP"
+      TargetGroupAttributes:
+      - Value: "lb_cookie"
+        Key: "stickiness.type"
+      - Value: "86400"
+        Key: "stickiness.app_cookie.duration_seconds"
+      - Value: "1"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.count"
+      - Value: "use_load_balancer_configuration"
+        Key: "load_balancing.cross_zone.enabled"
+      - Value: "86400"
+        Key: "stickiness.lb_cookie.duration_seconds"
+      - Value: "off"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.percentage"
+      - Value: "false"
+        Key: "stickiness.enabled"
+      - Value: "off"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage"
+      - Value: "0"
+        Key: "slow_start.duration_seconds"
+      - Value: "300"
+        Key: "deregistration_delay.timeout_seconds"
+      - Value: "1"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count"
+      - Value: "off"
+        Key: "load_balancing.algorithm.anomaly_mitigation"
+      - Value: ""
+        Key: "stickiness.app_cookie.cookie_name"
+      - Value: "round_robin"
+        Key: "load_balancing.algorithm.type"
+      TargetType: "ip"
+      HealthCheckPort: "traffic-port"
+      Protocol: "HTTP"
+      Tags: []
+  EC2SubnetPB:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Subnet"
+    DeletionPolicy: "Retain"
+    Properties:
+      MapPublicIpOnLaunch: false
+      EnableDns64: false
+      VpcId:
+        Ref: "EC2VPCGj"
+      AvailabilityZoneId: "use1-az1"
+      PrivateDnsNameOptionsOnLaunch:
+        EnableResourceNameDnsARecord: false
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      CidrBlock: "10.147.140.64/27"
+      Ipv6Native: false
+      Ipv6CidrBlock: "2620:117:5201:2504::/64"
+      Tags:
+      - Value: "sems-dev-us-east-1-web-az2-subnet"
+        Key: "Name"
+      - Value: "https://gitlab-scm-prod.aws.epa.gov/task7/infrastructure/terraform/aws/account-mgmt/sems-dev"
+        Key: "GitlabProject"
+      - Value: "Task7"
+        Key: "Owner"
+      - Value: "EPA.ISAH.SEMS"
+        Key: "cloudid"
+      - Value: "dev"
+        Key: "Environment"
+      - Value: "Terraform"
+        Key: "Deployment"
+      - Value: "Terraform"
+        Key: "CreatedBy"
+  EC2VPC:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VPC"
+    DeletionPolicy: "Retain"
+    Properties:
+      CidrBlock: "10.145.16.0/21"
+      EnableDnsSupport: true
+      InstanceTenancy: "default"
+      EnableDnsHostnames: true
+      Tags:
+      - Value: "sems-dev3-us-east-1-vpc"
+        Key: "Name"
+      - Value: "EPA.ISAH.SEMS"
+        Key: "cloudid"
+      - Value: "Task7"
+        Key: "Owner"
+      - Value: "https://gitlab.epa.gov/task7/infrastructure/terraform/aws/account-mgmt/sems-dev"
+        Key: "GitlabProject"
+      - Value: "Terraform"
+        Key: "Deployment"
+      - Value: "002"
+        Key: "CustomVPCId"
+      - Value: "dev3"
+        Key: "Environment"
+  ECSTaskDefinitionTaskdefinitionsemsnotiftaskdefinition80:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      Volumes: []
+      InferenceAccelerators: []
+      Memory: "4096"
+      PlacementConstraints: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/sems-notifications:sems-17614-a28cd02f"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/DEV"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "dev"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "sems-notif"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 8080
+          Protocol: "tcp"
+          HostPort: 8080
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment:
+        - Value: "smtp.epa.gov"
+          Name: "spring_mail_host"
+        - Value: "a28cd02f"
+          Name: "SEMS2_NOTIF_VERSION"
+        - Value: "SEMS_Test@epa.gov"
+          Name: "sems_tribeAdmins_email"
+        - Value: "-Xms10240m -Xmx10240m -XX:+UseParallelGC -XX:+HeapDumpOnOutOfMemoryError\
+            \ -XX:HeapDumpPath=SEMS-M-Leak.hprof"
+          Name: "CATALINA_OPTS"
+        - Value: "postgres/password@hostname:5432/placeholder"
+          Name: "sems_postgres_connectionstring"
+        - Value: "30000"
+          Name: "connectiontimeout"
+        - Value: "600000"
+          Name: "idletimeout"
+        - Value: "dev/DB/Aurora-Serverless"
+          Name: "sems_secretmanager_secretname"
+        - Value: "semsdev-fg1.epa.gov"
+          Name: "sems_application_hostname"
+        - Value: "130"
+          Name: "maxpoolsize"
+        - Value: "us-east-1"
+          Name: "sems_secretmanager_regionname"
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Cpu: "2048"
+      RequiresCompatibilities:
+      - "FARGATE"
+      Family: "sems-notif-task-definition"
+      NetworkMode: "awsvpc"
+      Tags: []
+  ECSServiceSEMSDEVFARGATEOV:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::Service"
+    DeletionPolicy: "Retain"
+    Properties:
+      PlatformVersion: "LATEST"
+      HealthCheckGracePeriodSeconds: 0
+      EnableECSManagedTags: true
+      EnableExecuteCommand: false
+      PlacementConstraints: []
+      PropagateTags: "SERVICE"
+      Cluster:
+        Ref: "ECSClusterSEMSDEVFARGATE"
+      LoadBalancers:
+      - TargetGroupArn:
+          Ref: "ElasticLoadBalancingV2TargetGroupTargetgroupsemsqafrontendtargetgroupd737465cbc5938e2"
+        ContainerPort: 8080
+        ContainerName: "sems-frontend"
+      DesiredCount: 1
+      DeploymentController:
+        Type: "ECS"
+      LaunchType: "FARGATE"
+      AvailabilityZoneRebalancing: "DISABLED"
+      Role:
+        Fn::GetAtt:
+        - "IAMRoleAWSServiceRoleForECS"
+        - "Arn"
+      SchedulingStrategy: "REPLICA"
+      TaskDefinition:
+        Ref: "ECSTaskDefinitionTaskdefinitionsemsfrontendtaskdefinition4108"
+      ServiceName: "sems-qa-frontend-service"
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          SecurityGroups:
+          - "sg-0bb525d2ffce8c12e"
+          Subnets:
+          - Ref: "EC2SubnetPB"
+          - Ref: "EC2Subnet"
+          AssignPublicIp: "DISABLED"
+      DeploymentConfiguration:
+        Alarms:
+          AlarmNames: []
+          Enable: false
+          Rollback: false
+        Strategy: "ROLLING"
+        BakeTimeInMinutes: 0
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: false
+        MaximumPercent: 200
+        MinimumHealthyPercent: 100
+  ElasticLoadBalancingV2TargetGroupTargetgroupsemsqasitesearchtargetgroup84f17422bfde2861:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ElasticLoadBalancingV2::TargetGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      IpAddressType: "ipv4"
+      HealthCheckIntervalSeconds: 30
+      Matcher:
+        HttpCode: "200"
+      HealthCheckPath: "/site-search/ready"
+      Port: 8080
+      Targets:
+      - AvailabilityZone: "us-east-1a"
+        Port: 8080
+        Id: "10.147.140.44"
+      HealthCheckEnabled: true
+      ProtocolVersion: "HTTP1"
+      UnhealthyThresholdCount: 3
+      HealthCheckTimeoutSeconds: 5
+      Name: "sems-qa-sitesearch-target-group"
+      VpcId:
+        Ref: "EC2VPCGj"
+      HealthyThresholdCount: 5
+      HealthCheckProtocol: "HTTP"
+      TargetGroupAttributes:
+      - Value: "lb_cookie"
+        Key: "stickiness.type"
+      - Value: "86400"
+        Key: "stickiness.app_cookie.duration_seconds"
+      - Value: "1"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.count"
+      - Value: "use_load_balancer_configuration"
+        Key: "load_balancing.cross_zone.enabled"
+      - Value: "86400"
+        Key: "stickiness.lb_cookie.duration_seconds"
+      - Value: "off"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.percentage"
+      - Value: "false"
+        Key: "stickiness.enabled"
+      - Value: "off"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage"
+      - Value: "0"
+        Key: "slow_start.duration_seconds"
+      - Value: "300"
+        Key: "deregistration_delay.timeout_seconds"
+      - Value: "1"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count"
+      - Value: "off"
+        Key: "load_balancing.algorithm.anomaly_mitigation"
+      - Value: ""
+        Key: "stickiness.app_cookie.cookie_name"
+      - Value: "round_robin"
+        Key: "load_balancing.algorithm.type"
+      TargetType: "ip"
+      HealthCheckPort: "traffic-port"
+      Protocol: "HTTP"
+      Tags: []
+  ElasticLoadBalancingV2TargetGroupTargetgroupsemsdevdocumentstg26f93f835db7c44f6:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ElasticLoadBalancingV2::TargetGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      IpAddressType: "ipv4"
+      HealthCheckIntervalSeconds: 30
+      Matcher:
+        HttpCode: "200"
+      HealthCheckPath: "/documents-service/healthcheck"
+      Port: 80
+      Targets: []
+      HealthCheckEnabled: true
+      ProtocolVersion: "HTTP1"
+      UnhealthyThresholdCount: 2
+      HealthCheckTimeoutSeconds: 5
+      Name: "sems-dev-documents-tg2"
+      VpcId:
+        Ref: "EC2VPC"
+      HealthyThresholdCount: 5
+      HealthCheckProtocol: "HTTP"
+      TargetGroupAttributes:
+      - Value: "lb_cookie"
+        Key: "stickiness.type"
+      - Value: "86400"
+        Key: "stickiness.app_cookie.duration_seconds"
+      - Value: "1"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.count"
+      - Value: "use_load_balancer_configuration"
+        Key: "load_balancing.cross_zone.enabled"
+      - Value: "86400"
+        Key: "stickiness.lb_cookie.duration_seconds"
+      - Value: "off"
+        Key: "target_group_health.dns_failover.minimum_healthy_targets.percentage"
+      - Value: "false"
+        Key: "stickiness.enabled"
+      - Value: "off"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage"
+      - Value: "0"
+        Key: "slow_start.duration_seconds"
+      - Value: "300"
+        Key: "deregistration_delay.timeout_seconds"
+      - Value: "1"
+        Key: "target_group_health.unhealthy_state_routing.minimum_healthy_targets.count"
+      - Value: "off"
+        Key: "load_balancing.algorithm.anomaly_mitigation"
+      - Value: ""
+        Key: "stickiness.app_cookie.cookie_name"
+      - Value: "round_robin"
+        Key: "load_balancing.algorithm.type"
+      TargetType: "ip"
+      HealthCheckPort: "traffic-port"
+      Protocol: "HTTP"
+      Tags: []
+  EC2SubnetPP:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Subnet"
+    DeletionPolicy: "Retain"
+    Properties:
+      MapPublicIpOnLaunch: false
+      EnableDns64: false
+      VpcId:
+        Ref: "EC2VPC"
+      AvailabilityZoneId: "use1-az6"
+      PrivateDnsNameOptionsOnLaunch:
+        EnableResourceNameDnsARecord: false
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      CidrBlock: "10.145.17.128/25"
+      Ipv6Native: false
+      Ipv6CidrBlock: "2620:117:5200:203::/64"
+      Tags:
+      - Value: "https://gitlab.epa.gov/task7/infrastructure/terraform/aws/account-mgmt/sems-dev"
+        Key: "GitlabProject"
+      - Value: "EPA.ISAH.SEMS"
+        Key: "cloudid"
+      - Value: "Task7"
+        Key: "Owner"
+      - Value: "Terraform"
+        Key: "Deployment"
+      - Value: "sems-dev3-us-east-1-app-az1-subnet"
+        Key: "Name"
+      - Value: "dev3"
+        Key: "Environment"
+  ECSTaskDefinitionTaskdefinitionsemsauthtaskdefinition93:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::ECS::TaskDefinition"
+    DeletionPolicy: "Retain"
+    Properties:
+      TaskRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      ExecutionRoleArn:
+        Fn::GetAtt:
+        - "IAMRoleCustomerECSTaskExecution"
+        - "Arn"
+      Volumes: []
+      InferenceAccelerators: []
+      Memory: "4096"
+      PlacementConstraints: []
+      ContainerDefinitions:
+      - ExtraHosts: []
+        Secrets: []
+        VolumesFrom: []
+        Cpu: 0
+        EntryPoint: []
+        DnsServers: []
+        Image: "317842710905.dkr.ecr.us-east-1.amazonaws.com/sems2-auth:development-64a61c40"
+        Essential: true
+        LogConfiguration:
+          SecretOptions: []
+          Options:
+            awslogs-group: "/ecs/DEV"
+            awslogs-region: "us-east-1"
+            awslogs-stream-prefix: "dev"
+          LogDriver: "awslogs"
+        ResourceRequirements: []
+        EnvironmentFiles: []
+        Name: "sems-auth"
+        MountPoints: []
+        DependsOn: []
+        DockerLabels: {}
+        PortMappings:
+        - ContainerPort: 8080
+          Protocol: "tcp"
+          HostPort: 8080
+        DockerSecurityOptions: []
+        SystemControls: []
+        Command: []
+        DnsSearchDomains: []
+        Environment:
+        - Value: "login.sems-dev.aws.epa.gov"
+          Name: "server_host"
+        - Value: "dev/ldap/ActiveDirectory"
+          Name: "sems_secretmanager_ldapsecretname"
+        - Value: "dev/DB/Aurora-Serverless"
+          Name: "sems_secretmanager_dbsecretname"
+        - Value: "64a61c40"
+          Name: "SEMS2_AUTH_VERSION"
+        - Value: "dev/auth/AuthService"
+          Name: "sems_secretmanager_authsecretname"
+        - Value: "us-east-1"
+          Name: "sems_secretmanager_regionname"
+        - Value: ""
+          Name: "CATALINA_OPTS"
+        - Value: "/"
+          Name: "server_servlet_contextPath"
+        Links: []
+        CredentialSpecs: []
+        Ulimits: []
+      Cpu: "2048"
+      RequiresCompatibilities:
+      - "FARGATE"
+      Family: "sems-auth-task-definition"
+      NetworkMode: "awsvpc"
+      Tags: []
